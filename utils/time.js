@@ -35,4 +35,14 @@ function timedDelete(message, timeout = 3000) {
   }, timeout);
 }
 
-module.exports = { msToTime, timedDelete };
+/**
+ * Asynchronously pauses execution for a specified duration in milliseconds.
+ *
+ * @param {number} ms - The duration to sleep in milliseconds.
+ * @returns {Promise<void>} A promise that resolves after the timeout.
+ */
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+module.exports = { msToTime, timedDelete, sleep };

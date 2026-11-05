@@ -1,4 +1,5 @@
 const fs = require("fs");
+const path = require("path");
 const { inspect } = require("util");
 
 /**
@@ -30,13 +31,17 @@ function logInfo(info, error) {
     console.log(logMessage); // eslint-disable-line no-console
   }
 
-  fs.appendFile(
-    process.argv.includes("dev") ? "logs/dev.log" : "logs/log.log",
-    `${logMessage}\n`,
-    (err) => {
-      if (err) console.error("Error writing to log file:", err);
-    }
-  );
+  const logDir = path.join(__dirname, "../logs");
+  if (!fs.existsSync(logDir)) {
+    fs.mkdirSync(logDir, { recursive: true });
+  }
+
+  const logFileName = process.argv.includes("dev") ? "dev.log" : "log.log";
+  const logFilePath = path.join(logDir, logFileName);
+
+  fs.appendFile(logFilePath, `${logMessage}\n`, (err) => {
+    if (err) console.error("Error writing to log file:", err);
+  });
 }
 
 module.exports = { logInfo };
